@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Legends Gym</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#1b1a18;--card:#252320;--line:#3a3732;--tx:#f3efe6;--mut:#a39d90;--gold:#c9a24a;--gold2:#ecd08a;--bad:#e8685f;--ok:#58c08f;--on:#1b1a18}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f5f1e8;--card:#fff;--line:#e2dccd;--tx:#201d18;--mut:#6d675b;--gold:#8f6f1c;--gold2:#a8842a;--bad:#c4372d;--ok:#1f8a5b;--on:#fff}}
+:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Barlow,system-ui,sans-serif;min-height:100dvh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.brand{font-family:'Barlow Condensed','Arial Narrow',sans-serif;margin:0;font-weight:700}
+h2{font-size:28px}h3{font-size:20px;margin:22px 0 10px}
+.gold{background:linear-gradient(120deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut)}
+.hero{padding:64px 24px 28px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(201,162,74,.28),transparent 65%),var(--hero,none) center/cover}
+.hero svg{width:64px;height:64px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.hero h1{font-size:54px;letter-spacing:.14em;text-transform:uppercase;line-height:1.1;margin-top:8px}
+.hero p{margin:6px 0 0;color:var(--mut);letter-spacing:.12em}
+.box{max-width:380px;margin:12px auto;padding:0 24px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:500;color:var(--mut);font-size:13px}
+input,select{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{display:inline-block;text-align:center;text-decoration:none;border:0;border-radius:8px;padding:12px 18px;font:600 15px Barlow,sans-serif;cursor:pointer;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#1b1a18}
+.btn.o{background:none;border:1px solid var(--gold);color:var(--gold)}
+.sm{padding:7px 13px;font-size:13px}
+.ghost{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:7px 13px;font:500 13px Barlow,sans-serif;cursor:pointer}
+.err{color:var(--bad);min-height:20px;font-size:14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+header .brand{font-size:24px;letter-spacing:.1em;text-transform:uppercase;flex:1}
+nav{display:flex;gap:6px;padding:10px 18px;overflow-x:auto}
+nav button,.chips button{border:1px solid var(--line);background:none;color:var(--mut);border-radius:20px;padding:7px 16px;font:500 14px Barlow,sans-serif;cursor:pointer;white-space:nowrap}
+nav button.on,.chips button.on{background:var(--gold);border-color:var(--gold);color:#1b1a18}
+main{padding:6px 18px 40px;max-width:760px;margin:0 auto}
+.row{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:14px}
+.st.bad{border-left-color:var(--bad)}
+.st small{color:var(--mut);display:block}.st b{font:700 32px 'Barlow Condensed',sans-serif}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:4px}
+.badge{font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid}
+.badge.ok{color:var(--ok)}.badge.bad{color:var(--bad)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.s{margin-bottom:10px}.chips{display:flex;gap:8px;margin-bottom:14px}
+.note{font-size:12px;color:var(--mut);margin-top:26px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:grid;place-items:end center}
+.md{background:var(--bg);border:1px solid var(--line);border-radius:16px 16px 0 0;width:100%;max-width:480px;max-height:92dvh;overflow:auto;padding:20px;display:grid;gap:12px}
+@media(min-width:600px){.ov{place-items:center}.md{border-radius:16px}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),K='legends_gym_v1',ADMIN={user:'legends_admin',pass:'Legends@2026'};
+const PL={Monthly:1,Quarterly:3,'Half-Yearly':6,Yearly:12};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date()),uid=()=>Math.random().toString(36).slice(2);
+const addM=(s,n)=>{const d=new Date(s+'T00:00:00');d.setMonth(d.getMonth()+n);return iso(d)};
+const days=s=>Math.round((new Date(today()+'T00:00:00')-new Date(s+'T00:00:00'))/864e5);
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN'),isP=m=>m.until<today();
+function seed(){const m=(name,phone,plan,fee,o)=>({id:uid(),name,phone,plan,fee,until:iso(new Date(Date.now()+o*864e5))});
+return{members:[m('Rahul Menon','9847012345','Monthly',1500,-12),m('Anish Kumar','9946023456','Quarterly',4000,45),m('Sneha Nair','9744034567','Yearly',12000,200),m('Vishnu Das','9895045678','Monthly',1500,-3),m('Fathima Beevi','9567056789','Half-Yearly',7500,90),m('Joseph Thomas','9400067890','Quarterly',4000,-30)],
+trainers:[{id:uid(),name:'Arun Raj',phone:'9846011111',spec:'Strength and conditioning',user:'arun',pass:'Train@123'}]}}
+function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){}return seed()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+let D=load(),S={u:null,tab:'dash',q:'',f:'all',modal:''};
+const R=()=>{$('#app').innerHTML=S.u?shell():login()};
+function login(){return `<div class="hero"><svg viewBox="0 0 48 48"><path d="M4 18v12M10 14v20M38 14v20M44 18v12M10 24h28" stroke-linecap="round"/></svg><h1 class="gold">Legends Gym</h1><p>Forge your legacy</p></div>
+<form class="box" onsubmit="doLogin(event)"><label>Username<input id="lu" autocomplete="username" required></label><label>Password<input id="lp" type="password" autocomplete="current-password" required></label><div class="err" id="le"></div><button class="btn">Sign in</button></form>`}
+function doLogin(e){e.preventDefault();const u=$('#lu').value.trim(),p=$('#lp').value;
+if(u===ADMIN.user&&p===ADMIN.pass){S.u={name:'Owner',role:'admin'};S.tab='dash'}
+else{const t=D.trainers.find(x=>x.user===u&&x.pass===p);if(t){S.u={name:t.name,role:'trainer'};S.tab='mem'}}
+if(!S.u){$('#le').textContent='Incorrect username or password. Check both and try again.';return}R()}
+const out=()=>{S.u=null;R()},go=t=>{S.tab=t;R()};
+function shell(){const a=S.u.role==='admin',T=a?[['dash','Dashboard'],['mem','Members'],['tr','Trainers']]:[['mem','Members']];
+return `<header><span class="brand gold">Legends Gym</span><span class="mut">${esc(S.u.name)}</span><button class="ghost" onclick="out()">Log out</button></header>
+<nav>${T.map(([k,l])=>`<button class="${S.tab==k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}</nav>
+<main>${S.tab=='dash'?dash():S.tab=='tr'?trn():mem()}</main>${S.modal?modal():''}`}
+const st=(l,v,b)=>`<div class="st ${b?'bad':''}"><small>${l}</small><b>${v}</b></div>`;
+function dash(){const M=D.members,P=M.filter(isP).sort((a,b)=>a.until<b.until?-1:1),pa=P.reduce((s,m)=>s+ +m.fee,0);
+return `<h2>Overview</h2><div class="stats" style="margin-top:12px">${st('Total members',M.length)}${st('Active',M.length-P.length)}${st('Fees pending',P.length,1)}${st('Amount pending',inr(pa),1)}</div>
+<h3>Who needs to pay</h3>${P.length?P.map(card).join(''):'<p class="mut">Every member is paid up.</p>'}
+<p class="note">Preview mode: data is saved in this browser only.</p>`}
+function wa(m){let p=m.phone.replace(/\D/g,'');if(p.length==10)p='91'+p;
+return 'https://wa.me/'+p+'?text='+encodeURIComponent(`Hi ${m.name}, your Legends Gym fee of ${inr(m.fee)} was due on ${m.until}. Please pay at the earliest. Thank you!`)}
+function card(m){const p=isP(m),a=S.u.role==='admin',d=days(m.until);
+return `<div class="mc"><div class="top"><div><b>${esc(m.name)}</b><div class="mut">${esc(m.plan)} plan, ${esc(m.phone)}</div></div><span class="badge ${p?'bad':'ok'}">${p?'Pending':'Active'}</span></div>
+<div class="mut">${a?inr(m.fee)+' per '+esc(m.plan.toLowerCase())+' cycle. ':''}${p?'Overdue by '+d+' day'+(d==1?'':'s'):'Paid until '+m.until}</div>
+${a?`<div class="act">${p?`<a class="btn sm" target="_blank" rel="noopener" href="${wa(m)}">Send reminder</a>`:''}<button class="btn sm ${p?'o':'o'}" onclick="pay('${m.id}')">Mark paid</button><button class="ghost" onclick="del('${m.id}')">Delete</button></div>`:''}</div>`}
+const pay=id=>{const m=D.members.find(x=>x.id==id);m.until=addM(m.until<today()?today():m.until,PL[m.plan]);save();R()};
+const del=id=>{if(confirm('Delete this member?')){D.members=D.members.filter(x=>x.id!=id);save();R()}};
+function list(){const q=S.q.toLowerCase(),L=D.members.filter(m=>(S.f=='all'||(S.f=='p')===isP(m))&&(m.name+m.phone).toLowerCase().includes(q));return L.length?L.map(card).join(''):'<p class="mut">No members match. Try another search.</p>'}
+function mem(){const a=S.u.role==='admin';return `<div class="row"><h2>Members</h2>${a?'<button class="btn sm" onclick="op(\'m\')">Add member</button>':''}</div>
+<input class="s" placeholder="Search by name or phone" value="${esc(S.q)}" oninput="S.q=this.value;$('#ml').innerHTML=list()">
+<div class="chips">${[['all','All'],['a','Active'],['p','Pending']].map(([k,l])=>`<button class="${S.f==k?'on':''}" onclick="S.f='${k}';R()">${l}</button>`).join('')}</div><div id="ml">${list()}</div>`}
+function trn(){return `<div class="row"><h2>Trainers</h2><button class="btn sm" onclick="op('t')">Add trainer</button></div>
+${D.trainers.map(t=>`<div class="mc"><b>${esc(t.name)}</b><div class="mut">${esc(t.spec)}, ${esc(t.phone)}</div><div class="mut">Login username: ${esc(t.user)}</div><div class="act"><button class="ghost" onclick="delT('${t.id}')">Remove</button></div></div>`).join('')||'<p class="mut">No trainers yet. Add one to give them a login.</p>'}
+<p class="note">Trainers can log in to see the member list. They cannot see fees or payments.</p>`}
+const delT=id=>{if(confirm('Remove this trainer?')){D.trainers=D.trainers.filter(x=>x.id!=id);save();R()}};
+const op=k=>{S.modal=k;R()},cl=()=>{S.modal='';R()};
+function modal(){const f=(id,l,t='text',x='')=>`<label>${l}<input id="${id}" type="${t}" required ${x}></label>`;
+return S.modal=='m'?`<div class="ov"><form class="md" onsubmit="addMem(event)"><h2>Add member</h2>${f('mn','Full name')}${f('mp','Phone number','tel')}
+<label>Plan<select id="mpl" onchange="$('#mu').value=addM(today(),PL[this.value])">${Object.keys(PL).map(k=>`<option>${k}</option>`).join('')}</select></label>${f('mf','Fee amount in ₹','number','min="0"')}${f('mu','Paid until','date',`value="${addM(today(),1)}"`)}
+<button class="btn">Save member</button><button type="button" class="ghost" onclick="cl()">Cancel</button></form></div>`
+:`<div class="ov"><form class="md" onsubmit="addTr(event)"><h2>Add trainer</h2>${f('tn','Full name')}${f('tp','Phone number','tel')}${f('ts','Speciality')}${f('tu','Login username')}${f('tw','Login password','text','minlength="6"')}<div class="err" id="te"></div>
+<button class="btn">Save trainer</button><button type="button" class="ghost" onclick="cl()">Cancel</button></form></div>`}
+function addMem(e){e.preventDefault();D.members.push({id:uid(),name:$('#mn').value.trim(),phone:$('#mp').value.trim(),plan:$('#mpl').value,fee:$('#mf').value,until:$('#mu').value});save();cl()}
+function addTr(e){e.preventDefault();const u=$('#tu').value.trim();
+if(u===ADMIN.user||D.trainers.some(t=>t.user===u)){$('#te').textContent='That username is taken. Choose another.';return}
+D.trainers.push({id:uid(),name:$('#tn').value.trim(),phone:$('#tp').value.trim(),spec:$('#ts').value.trim(),user:u,pass:$('#tw').value});save();cl()}
+R();
+</script></body></html>
